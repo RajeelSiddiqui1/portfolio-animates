@@ -20,7 +20,9 @@ import {
   Terminal,
   Zap,
   ShieldCheck,
-  Binary
+  Binary,
+  Layers,
+  Sparkles
 } from "lucide-react";
 
 import { ThreeHero } from "@/components/ThreeHero";
@@ -35,6 +37,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
@@ -46,13 +49,15 @@ export default function Home() {
 
   if (!mounted) return null;
 
+  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-portrait');
+
   return (
-    <div className="min-h-screen relative selection:bg-primary/30 selection:text-white">
+    <div className="min-h-screen relative selection:bg-primary/30 selection:text-white overflow-x-hidden">
       <ThreeHero />
       
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 p-6">
-        <nav className="max-w-7xl mx-auto flex justify-between items-center glass-card rounded-full px-8 py-3">
+        <nav className="max-w-7xl mx-auto flex justify-between items-center glass-card rounded-full px-8 py-3 border-white/5 shadow-2xl">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -65,7 +70,7 @@ export default function Home() {
               <a 
                 key={item} 
                 href={`#${item.toLowerCase()}`} 
-                className="text-xs font-medium hover:text-primary transition-colors uppercase tracking-[0.2em]"
+                className="text-[10px] font-bold hover:text-primary transition-colors uppercase tracking-[0.2em]"
               >
                 {item}
               </a>
@@ -79,146 +84,184 @@ export default function Home() {
         </nav>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 pt-32 pb-24 space-y-32">
+      <main className="max-w-7xl mx-auto px-6 pt-32 pb-24 space-y-48">
         {/* Hero Section */}
-        <section id="hero" className="min-h-[70vh] flex flex-col justify-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-4xl"
+        <section id="hero" className="min-h-[85vh] flex flex-col md:flex-row items-center justify-between gap-12 relative">
+          <div className="w-full md:w-3/5 z-10">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+            >
+              <Badge variant="outline" className="mb-8 border-primary/30 bg-primary/5 text-primary-foreground px-5 py-2 text-[10px] uppercase tracking-[0.4em] font-bold rounded-full">
+                <Zap className="w-3 h-3 mr-2 text-primary animate-pulse" /> Senior Full Stack Architect
+              </Badge>
+              <h1 className="text-6xl md:text-[7.5rem] font-headline font-bold mb-8 leading-[0.9] tracking-tighter">
+                Engineering <br />
+                <span className="gradient-text">Mastery</span> In <br />
+                Real-Time.
+              </h1>
+              <p className="text-lg md:text-2xl text-muted-foreground mb-12 max-w-2xl leading-relaxed font-light">
+                Architecting high-performance <span className="text-white font-medium">distributed systems</span> and <span className="text-white font-medium">immersive interfaces</span>. {developerData.bio}
+              </p>
+              <div className="flex flex-wrap gap-6">
+                <Button size="lg" className="rounded-full px-10 gap-3 h-16 bg-primary text-white hover:bg-primary/90 group shadow-lg shadow-primary/20 text-lg font-bold">
+                  View Projects <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+                <Button variant="outline" size="lg" className="rounded-full px-10 gap-3 h-16 border-white/10 hover:bg-white/5 text-lg">
+                  Let's Talk
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Profile Image with Motion & Glow */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.8, x: 50 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
+            className="w-full md:w-2/5 relative flex justify-center items-center"
           >
-            <Badge variant="outline" className="mb-6 border-primary/30 bg-primary/5 text-primary-foreground px-4 py-1.5 text-[10px] uppercase tracking-[0.3em]">
-              <Zap className="w-3 h-3 mr-2 text-primary" /> Senior Full Stack Architect
-            </Badge>
-            <h1 className="text-6xl md:text-8xl font-headline font-bold mb-8 leading-[0.95] tracking-tighter">
-              Architecting <span className="gradient-text">Scalable</span> <br /> 
-              Digital Ecosystems.
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl leading-relaxed font-light">
-              I specialize in bridging the gap between <span className="text-white font-medium">complex engineering</span> and <span className="text-white font-medium">intuitive design</span>. {developerData.bio}
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="rounded-full px-8 gap-3 h-14 bg-white text-black hover:bg-white/90 group">
-                Explore Projects <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Button>
-              <Button variant="outline" size="lg" className="rounded-full px-8 gap-3 h-14 border-white/10 hover:bg-white/5">
-                Download CV
-              </Button>
+            <div className="relative w-[320px] h-[400px] md:w-[450px] md:h-[550px] rounded-[3rem] overflow-hidden glass-card p-2 group">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20 z-10 group-hover:opacity-0 transition-opacity duration-700" />
+              <div className="relative w-full h-full rounded-[2.8rem] overflow-hidden">
+                {heroImage && (
+                  <Image 
+                    src={heroImage.imageUrl} 
+                    alt={heroImage.description} 
+                    fill 
+                    className="object-cover grayscale hover:grayscale-0 transition-all duration-1000 scale-105 group-hover:scale-100"
+                    data-ai-hint={heroImage.imageHint}
+                  />
+                )}
+              </div>
+              
+              {/* Floating Stats Ornaments */}
+              <motion.div 
+                animate={{ y: [0, -15, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-6 -right-6 glass-card p-6 rounded-3xl z-20 border-white/10 shadow-xl"
+              >
+                <div className="text-3xl font-bold text-primary">8+</div>
+                <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Years Exp</div>
+              </motion.div>
+
+              <motion.div 
+                animate={{ y: [0, 15, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                className="absolute -bottom-6 -left-6 glass-card p-6 rounded-3xl z-20 border-white/10 shadow-xl"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
+                  <span className="text-[10px] uppercase tracking-widest font-bold">Available for hire</span>
+                </div>
+              </motion.div>
             </div>
+
+            {/* Background Glow */}
+            <div className="absolute -z-10 w-[120%] h-[120%] bg-primary/10 blur-[120px] rounded-full animate-pulse" />
           </motion.div>
         </section>
 
-        {/* Bento Stats / Info */}
-        <section className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        {/* Bento Grid Stats */}
+        <section className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <motion.div 
-            whileHover={{ y: -5 }}
-            className="md:col-span-2 glass-card p-8 rounded-[2rem] flex flex-col justify-between min-h-[250px]"
+            whileHover={{ y: -10 }}
+            className="md:col-span-2 glass-card p-10 rounded-[3rem] flex flex-col justify-between min-h-[300px] border-white/5"
           >
             <div className="flex justify-between items-start">
-              <Terminal className="w-10 h-10 text-primary" />
-              <Badge variant="secondary" className="bg-primary/10 text-primary border-none">Expert</Badge>
+              <div className="bg-primary/20 p-4 rounded-2xl">
+                <Binary className="w-8 h-8 text-primary" />
+              </div>
+              <Badge variant="secondary" className="bg-primary/10 text-primary border-none font-bold uppercase tracking-widest text-[10px]">Architect</Badge>
             </div>
             <div>
-              <h3 className="text-2xl font-bold mb-2">Systems Architect</h3>
-              <p className="text-muted-foreground text-sm">Building distributed systems that handle millions of requests with sub-100ms latency.</p>
+              <h3 className="text-3xl font-bold mb-4 tracking-tight">Full-Cycle Systems Engineer</h3>
+              <p className="text-muted-foreground text-lg leading-relaxed font-light">
+                I specialize in building fault-tolerant backend infrastructures and high-fidelity, interactive frontends that scale seamlessly.
+              </p>
             </div>
           </motion.div>
 
           <motion.div 
-            whileHover={{ y: -5 }}
-            className="glass-card p-8 rounded-[2rem] flex flex-col justify-center items-center text-center gap-4"
+            whileHover={{ y: -10 }}
+            className="glass-card p-10 rounded-[3rem] flex flex-col justify-center items-center text-center gap-4 border-white/5"
           >
-            <div className="text-5xl font-bold gradient-text">8+</div>
-            <div className="text-xs uppercase tracking-widest text-muted-foreground">Years Experience</div>
+            <div className="text-6xl font-bold gradient-text">40+</div>
+            <div className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-bold">Products Shipped</div>
           </motion.div>
 
           <motion.div 
-            whileHover={{ y: -5 }}
-            className="glass-card p-8 rounded-[2rem] flex flex-col justify-center items-center text-center gap-4"
+            whileHover={{ y: -10 }}
+            className="glass-card p-10 rounded-[3rem] flex flex-col justify-center items-center text-center gap-4 border-white/5"
           >
-            <div className="text-5xl font-bold gradient-text">40+</div>
-            <div className="text-xs uppercase tracking-widest text-muted-foreground">Prod Shipments</div>
+            <div className="text-6xl font-bold gradient-text">99%</div>
+            <div className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-bold">Client Satisfaction</div>
           </motion.div>
         </section>
 
-        {/* Technical Stack (Bento) */}
+        {/* Technical Arsenal */}
         <section id="stack">
-          <h2 className="text-3xl font-headline font-bold mb-12 flex items-center gap-4">
-            <Binary className="text-primary w-8 h-8" /> Technical Arsenal
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Card className="glass-card border-none rounded-[2.5rem] p-4">
-              <CardContent className="pt-6">
-                <div className="bg-primary/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6">
-                  <Code2 className="text-primary" />
-                </div>
-                <h4 className="text-xl font-bold mb-4">Frontend Engineering</h4>
-                <div className="flex flex-wrap gap-2">
-                  {skills.frontend.map(s => (
-                    <Badge key={s.name} variant="outline" className="border-white/5 bg-white/5 px-3 py-1">{s.name}</Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="glass-card border-none rounded-[2.5rem] p-4">
-              <CardContent className="pt-6">
-                <div className="bg-accent/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6">
-                  <Database className="text-accent" />
-                </div>
-                <h4 className="text-xl font-bold mb-4">Backend & Infra</h4>
-                <div className="flex flex-wrap gap-2">
-                  {skills.backend.map(s => (
-                    <Badge key={s.name} variant="outline" className="border-white/5 bg-white/5 px-3 py-1">{s.name}</Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="glass-card border-none rounded-[2.5rem] p-4">
-              <CardContent className="pt-6">
-                <div className="bg-primary/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6">
-                  <ShieldCheck className="text-primary" />
-                </div>
-                <h4 className="text-xl font-bold mb-4">Performance & Security</h4>
-                <div className="flex flex-wrap gap-2">
-                  {skills.devops.slice(0, 4).map(s => (
-                    <Badge key={s.name} variant="outline" className="border-white/5 bg-white/5 px-3 py-1">{s.name}</Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div className="max-w-xl">
+              <h2 className="text-5xl font-headline font-bold mb-6 flex items-center gap-6 tracking-tighter">
+                <Layers className="text-primary w-12 h-12" /> Technical Arsenal
+              </h2>
+              <p className="text-xl text-muted-foreground font-light">My curated stack for building modern, scalable web applications.</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { title: "Frontend Engineering", icon: <Code2 className="text-primary" />, items: skills.frontend, color: "primary" },
+              { title: "Backend & Infra", icon: <Database className="text-accent" />, items: skills.backend, color: "accent" },
+              { title: "DevOps & Cloud", icon: <ShieldCheck className="text-primary" />, items: skills.devops, color: "primary" }
+            ].map((category, idx) => (
+              <Card key={idx} className="glass-card border-none rounded-[3rem] p-6 hover:bg-white/5 transition-all duration-500">
+                <CardContent className="pt-8">
+                  <div className={`bg-${category.color}/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-8`}>
+                    {category.icon}
+                  </div>
+                  <h4 className="text-2xl font-bold mb-6 tracking-tight">{category.title}</h4>
+                  <div className="flex flex-wrap gap-3">
+                    {category.items.map(s => (
+                      <Badge key={s.name} variant="outline" className="border-white/5 bg-white/5 px-4 py-2 text-sm font-light hover:bg-primary/20 hover:border-primary/50 transition-colors cursor-default">
+                        {s.name}
+                      </Badge>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </section>
 
         {/* Experience Timeline */}
         <section id="exp">
-          <h2 className="text-3xl font-headline font-bold mb-12 text-center">Professional <span className="text-primary">Trajectory</span></h2>
-          <div className="space-y-4 max-w-4xl mx-auto">
+          <h2 className="text-5xl font-headline font-bold mb-20 text-center tracking-tighter">Professional <span className="text-primary">Trajectory</span></h2>
+          <div className="space-y-6 max-w-5xl mx-auto">
             {experiences.map((exp, idx) => (
               <motion.div 
                 key={exp.company}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="glass-card p-8 rounded-[2rem] flex flex-col md:flex-row gap-8 items-center"
+                className="glass-card p-10 rounded-[3rem] flex flex-col md:flex-row gap-10 items-center border-white/5 group"
               >
-                <div className="w-16 h-16 relative flex-shrink-0 grayscale hover:grayscale-0 transition-all">
+                <div className="w-20 h-20 relative flex-shrink-0 grayscale group-hover:grayscale-0 transition-all duration-700">
                   <Image src={exp.logo} alt={exp.company} fill className="object-contain" />
                 </div>
                 <div className="flex-grow">
-                  <div className="flex flex-col md:flex-row justify-between mb-4">
+                  <div className="flex flex-col md:flex-row justify-between mb-6 gap-2">
                     <div>
-                      <h3 className="text-xl font-bold">{exp.role}</h3>
-                      <p className="text-primary text-sm">{exp.company}</p>
+                      <h3 className="text-2xl font-bold tracking-tight">{exp.role}</h3>
+                      <p className="text-primary text-sm font-bold uppercase tracking-widest">{exp.company}</p>
                     </div>
-                    <span className="text-xs text-muted-foreground uppercase tracking-widest">{exp.period}</span>
+                    <span className="text-[10px] text-muted-foreground uppercase tracking-[0.3em] font-bold bg-white/5 px-4 py-2 rounded-full h-fit self-start">{exp.period}</span>
                   </div>
-                  <ul className="space-y-2">
-                    {exp.contributions.slice(0, 2).map((c, i) => (
-                      <li key={i} className="text-sm text-muted-foreground flex gap-2">
-                        <ChevronRight className="w-4 h-4 text-primary flex-shrink-0" /> {c}
+                  <ul className="space-y-3">
+                    {exp.contributions.map((c, i) => (
+                      <li key={i} className="text-lg text-muted-foreground flex gap-3 font-light leading-relaxed">
+                        <ChevronRight className="w-5 h-5 text-primary flex-shrink-0 mt-1" /> {c}
                       </li>
                     ))}
                   </ul>
@@ -230,33 +273,33 @@ export default function Home() {
 
         {/* Selected Projects */}
         <section id="work">
-          <div className="flex justify-between items-end mb-12">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div>
-              <h2 className="text-4xl font-headline font-bold mb-2">Selected Works</h2>
-              <p className="text-muted-foreground">High-impact engineering projects with pixel-perfect delivery.</p>
+              <h2 className="text-5xl font-headline font-bold mb-4 tracking-tighter">Case Studies</h2>
+              <p className="text-xl text-muted-foreground font-light">High-impact engineering solutions with measurable results.</p>
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {projects.map((project, idx) => (
               <motion.div 
                 key={project.id}
                 whileHover={{ scale: 1.02 }}
                 onClick={() => setSelectedProject(project)}
-                className="group cursor-pointer rounded-[3rem] overflow-hidden glass-card h-[500px] relative"
+                className="group cursor-pointer rounded-[4rem] overflow-hidden glass-card h-[600px] relative border-white/5"
               >
                 <Image 
                   src={project.image} 
                   alt={project.title} 
                   fill 
-                  className="object-cover opacity-60 group-hover:scale-105 transition-transform duration-700"
+                  className="object-cover opacity-50 group-hover:scale-105 transition-transform duration-1000 group-hover:opacity-70"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent p-12 flex flex-col justify-end">
-                  <Badge className="w-fit mb-4 bg-primary/20 text-primary border-none">Case Study</Badge>
-                  <h3 className="text-4xl font-headline font-bold mb-4">{project.title}</h3>
-                  <p className="text-muted-foreground mb-8 line-clamp-2">{project.description}</p>
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent p-12 flex flex-col justify-end">
+                  <Badge className="w-fit mb-6 bg-primary/20 text-primary border-none px-4 py-1.5 font-bold uppercase tracking-widest text-[10px]">Architectural Analysis</Badge>
+                  <h3 className="text-5xl font-headline font-bold mb-6 tracking-tighter">{project.title}</h3>
+                  <p className="text-xl text-muted-foreground mb-10 line-clamp-2 font-light">{project.description}</p>
                   <div className="flex gap-4">
-                    <Button variant="outline" className="rounded-full border-white/10 group-hover:bg-primary group-hover:border-primary transition-colors">
-                      View Deep Dive
+                    <Button variant="outline" className="rounded-full px-8 py-6 text-lg border-white/10 group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all duration-500">
+                      Explore Architecture
                     </Button>
                   </div>
                 </div>
@@ -267,30 +310,43 @@ export default function Home() {
 
         {/* Contact CTA */}
         <section id="contact">
-          <div className="glass-card p-12 md:p-24 rounded-[4rem] text-center relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-full bg-primary/5 -z-10" />
-            <h2 className="text-5xl md:text-7xl font-headline font-bold mb-8">Let's build the <br /> <span className="gradient-text">Future</span> together.</h2>
-            <p className="text-muted-foreground text-lg mb-12 max-w-xl mx-auto">
-              Open for strategic architecture consulting, technical leadership, and innovative product development.
-            </p>
-            <div className="flex flex-wrap justify-center gap-6">
-              <Button size="lg" className="rounded-full px-12 h-16 bg-white text-black hover:bg-white/90 text-lg font-bold">
-                Get in Touch
-              </Button>
-              <div className="flex items-center gap-6 text-muted-foreground">
-                <a href="#" className="hover:text-white transition-colors"><Twitter className="w-6 h-6" /></a>
-                <a href="#" className="hover:text-white transition-colors"><Github className="w-6 h-6" /></a>
-                <a href="#" className="hover:text-white transition-colors"><Linkedin className="w-6 h-6" /></a>
+          <motion.div 
+            whileHover={{ scale: 0.99 }}
+            className="glass-card p-12 md:p-32 rounded-[5rem] text-center relative overflow-hidden border-white/10 shadow-3xl group"
+          >
+            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary/10 via-transparent to-accent/10 opacity-50 group-hover:opacity-100 transition-opacity duration-1000" />
+            <div className="relative z-10">
+              <Badge variant="outline" className="mb-12 border-primary/30 bg-primary/5 text-primary-foreground px-6 py-2 text-[10px] uppercase tracking-[0.5em] font-bold rounded-full">
+                Available for Partnerships
+              </Badge>
+              <h2 className="text-6xl md:text-[8rem] font-headline font-bold mb-12 tracking-tighter leading-tight">
+                Let's Build the <br /> <span className="gradient-text">Unimaginable</span>.
+              </h2>
+              <p className="text-xl md:text-2xl text-muted-foreground mb-16 max-w-2xl mx-auto font-light leading-relaxed">
+                Strategic architecture consulting, technical leadership, and innovative product development.
+              </p>
+              <div className="flex flex-wrap justify-center gap-8">
+                <Button size="lg" className="rounded-full px-16 h-20 bg-white text-black hover:bg-white/90 text-2xl font-bold shadow-2xl">
+                  Contact Me
+                </Button>
+                <div className="flex items-center gap-8 text-muted-foreground">
+                  <a href={developerData.socials.github} target="_blank" className="hover:text-white transition-all hover:scale-125"><Github className="w-8 h-8" /></a>
+                  <a href={developerData.socials.linkedin} target="_blank" className="hover:text-white transition-all hover:scale-125"><Linkedin className="w-8 h-8" /></a>
+                  <a href={developerData.socials.twitter} target="_blank" className="hover:text-white transition-all hover:scale-125"><Twitter className="w-8 h-8" /></a>
+                </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </section>
       </main>
 
-      <footer className="py-12 px-6 border-t border-white/5">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-xs text-muted-foreground uppercase tracking-widest">© {new Date().getFullYear()} {developerData.name} — All Rights Reserved</p>
-          <div className="flex gap-8 text-[10px] uppercase tracking-[0.2em] font-bold text-muted-foreground">
+      <footer className="py-20 px-10 border-t border-white/5 bg-black/20 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+          <div className="text-center md:text-left">
+            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.4em] mb-2">© {new Date().getFullYear()} {developerData.name} — Senior Architect</p>
+            <p className="text-[10px] text-muted-foreground/50 uppercase tracking-[0.2em]">Crafted with Next.js, Framer Motion & Three.js</p>
+          </div>
+          <div className="flex gap-10 text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">
             <a href="#" className="hover:text-primary transition-colors">Stack Overflow</a>
             <a href="#" className="hover:text-primary transition-colors">GitHub</a>
             <a href="#" className="hover:text-primary transition-colors">Medium</a>
