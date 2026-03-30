@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { motion, AnimatePresence } from "framer-motion";
 import { aiProjectSummaryGenerator } from "@/ai/flows/ai-project-summary-generator";
 
 interface Project {
@@ -21,8 +22,9 @@ interface Project {
   longDescription: string;
   technologies: string[];
   image: string;
-  link: string;
-  demo: string;
+  link?: string;
+  demo?: string;
+  category: string;
 }
 
 interface ProjectModalProps {
@@ -57,126 +59,147 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-5xl max-h-[95vh] overflow-y-auto p-0 border-none bg-black/90 backdrop-blur-3xl rounded-[2.5rem] shadow-2xl">
+      <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto p-0 border-none glass-card rounded-[4rem] shadow-4xl">
         <div className="relative w-full aspect-[21/9]">
           <Image
             src={project.image}
             alt={project.title}
             fill
-            className="object-cover opacity-80"
+            className="object-cover opacity-90"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
           <Button 
             onClick={onClose} 
             variant="ghost" 
             size="icon" 
-            className="absolute top-6 right-6 rounded-full bg-black/50 text-white hover:bg-black"
+            className="absolute top-8 right-8 rounded-full bg-background/50 text-foreground hover:bg-background h-12 w-12"
           >
-            <X className="w-5 h-5" />
+            <X className="w-6 h-6" />
           </Button>
         </div>
 
-        <div className="p-12">
-          <DialogHeader className="mb-12">
-            <div className="flex flex-col md:flex-row justify-between items-start gap-6">
-              <div className="max-w-2xl">
-                <DialogTitle className="text-5xl font-headline font-bold mb-4 tracking-tighter">{project.title}</DialogTitle>
-                <DialogDescription className="text-xl text-muted-foreground leading-relaxed">
+        <div className="p-16">
+          <DialogHeader className="mb-16">
+            <div className="flex flex-col md:flex-row justify-between items-start gap-10">
+              <div className="max-w-3xl">
+                <Badge className="mb-6 bg-primary/20 text-primary border-none px-6 py-2 uppercase tracking-[0.3em] font-black text-[10px] rounded-full">
+                  {project.category}
+                </Badge>
+                <DialogTitle className="text-6xl font-headline font-black mb-6 tracking-tighter leading-tight">
+                  {project.title}
+                </DialogTitle>
+                <DialogDescription className="text-2xl text-muted-foreground leading-relaxed font-light">
                   {project.description}
                 </DialogDescription>
               </div>
-              <div className="flex gap-4">
-                <Button className="rounded-full px-8 gap-2 bg-white text-black hover:bg-white/90" asChild>
-                  <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                    Live Case <ExternalLink className="w-4 h-4" />
-                  </a>
-                </Button>
-                <Button variant="outline" className="rounded-full px-8 gap-2 border-white/10 hover:bg-white/5" asChild>
-                  <a href={project.link} target="_blank" rel="noopener noreferrer">
-                    <Github className="w-4 h-4" /> Source
-                  </a>
-                </Button>
+              <div className="flex gap-6">
+                {project.demo && project.demo !== "#" && (
+                  <Button className="rounded-full px-12 py-8 text-xl gap-3 bg-foreground text-background hover:bg-primary hover:text-white transition-all shadow-2xl" asChild>
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                      Live Demo <ExternalLink className="w-6 h-6" />
+                    </a>
+                  </Button>
+                )}
+                {project.link && project.link !== "#" && (
+                  <Button variant="outline" className="rounded-full px-12 py-8 text-xl gap-3 border-border/50 hover:bg-primary hover:text-white transition-all" asChild>
+                    <a href={project.link} target="_blank" rel="noopener noreferrer">
+                      <Github className="w-6 h-6" /> Source
+                    </a>
+                  </Button>
+                )}
               </div>
             </div>
           </DialogHeader>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            <div className="lg:col-span-2 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
+            <div className="lg:col-span-2 space-y-16">
               <section>
-                <h3 className="text-xs uppercase tracking-[0.3em] font-bold text-primary mb-6 flex items-center gap-3">
-                  <Binary className="w-4 h-4" /> Technical Deep Dive
+                <h3 className="text-[11px] uppercase tracking-[0.5em] font-black text-primary mb-8 flex items-center gap-4">
+                  <Binary className="w-5 h-5" /> Architectural Breakdown
                 </h3>
-                <p className="text-lg text-muted-foreground leading-relaxed font-light">
+                <p className="text-xl text-muted-foreground leading-relaxed font-light whitespace-pre-line">
                   {project.longDescription}
                 </p>
               </section>
 
-              <section className="p-10 rounded-[2.5rem] bg-white/5 border border-white/10 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                   <Sparkles className="w-32 h-32 text-primary" />
+              <section className="p-12 rounded-[3.5rem] bg-primary/5 border border-primary/10 relative overflow-hidden group">
+                <div className="absolute top-0 right-0 p-12 opacity-5 group-hover:opacity-15 transition-opacity">
+                   <Sparkles className="w-48 h-48 text-primary" />
                 </div>
-                <div className="flex items-center justify-between mb-8">
-                  <h3 className="text-xl font-headline font-bold flex items-center gap-3">
-                    <Sparkles className="w-6 h-6 text-primary" />
-                    AI Architectural Review
+                <div className="flex items-center justify-between mb-10">
+                  <h3 className="text-2xl font-headline font-black flex items-center gap-4">
+                    <Sparkles className="w-8 h-8 text-primary" />
+                    AI Architectural Audit
                   </h3>
                   <Button 
                     onClick={handleGenerateAiSummary} 
                     disabled={isLoadingAi}
                     variant="outline"
-                    size="sm"
-                    className="rounded-full px-6 border-primary/20 hover:bg-primary/5"
+                    className="rounded-full px-8 py-6 border-primary/30 hover:bg-primary hover:text-white transition-all font-bold"
                   >
-                    {isLoadingAi ? <Loader2 className="w-4 h-4 animate-spin" /> : "Run AI Analysis"}
+                    {isLoadingAi ? <Loader2 className="w-5 h-5 animate-spin" /> : "Run AI Analysis"}
                   </Button>
                 </div>
                 
-                {aiSummaries.length > 0 ? (
-                  <div className="space-y-6">
-                    {aiSummaries.map((summary, idx) => (
-                      <div key={idx} className="relative">
-                        <p className="text-lg italic text-white/90 font-light leading-relaxed pl-8 border-l-2 border-primary/50">
-                          "{summary}"
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-sm text-muted-foreground text-center py-8 font-light tracking-wide">
-                    Analyze this project's architecture through our AI pipeline to extract key senior-level engineering highlights.
-                  </p>
-                )}
+                <AnimatePresence mode="wait">
+                  {aiSummaries.length > 0 ? (
+                    <motion.div 
+                      key="summaries"
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="space-y-8"
+                    >
+                      {aiSummaries.map((summary, idx) => (
+                        <div key={idx} className="relative">
+                          <p className="text-xl italic text-foreground font-light leading-relaxed pl-10 border-l-4 border-primary shadow-sm bg-background/40 p-6 rounded-2xl">
+                            "{summary}"
+                          </p>
+                        </div>
+                      ))}
+                    </motion.div>
+                  ) : (
+                    <motion.p 
+                      key="placeholder"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      className="text-lg text-muted-foreground text-center py-12 font-light tracking-wide italic"
+                    >
+                      Initialize the AI pipeline to extract high-level architectural insights and senior-level highlights for this build.
+                    </motion.p>
+                  )}
+                </AnimatePresence>
               </section>
             </div>
 
-            <div className="space-y-12">
+            <div className="space-y-16">
               <section>
-                <h3 className="text-xs uppercase tracking-[0.3em] font-bold text-muted-foreground mb-6 flex items-center gap-3">
-                  <Cpu className="w-4 h-4" /> Stack
+                <h3 className="text-[11px] uppercase tracking-[0.5em] font-black text-muted-foreground mb-8 flex items-center gap-4">
+                  <Cpu className="w-5 h-5" /> Infrastructure
                 </h3>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-4">
                   {project.technologies.map((tech) => (
-                    <Badge key={tech} variant="outline" className="px-4 py-2 border-white/5 bg-white/5 text-sm font-light">
+                    <Badge key={tech} variant="outline" className="px-6 py-3 border-border/50 bg-background/50 text-base font-medium rounded-2xl">
                       {tech}
                     </Badge>
                   ))}
                 </div>
               </section>
 
-              <section className="p-8 rounded-[2rem] bg-primary/5 border border-primary/10">
-                <h3 className="text-xs uppercase tracking-[0.3em] font-bold text-primary mb-4 flex items-center gap-3">
-                  <Layers className="w-4 h-4" /> Key Deliverables
+              <section className="p-10 rounded-[3rem] bg-accent/5 border border-border/30">
+                <h3 className="text-[11px] uppercase tracking-[0.5em] font-black text-primary mb-6 flex items-center gap-4">
+                  <Layers className="w-5 h-5" /> Senior Benchmarks
                 </h3>
-                <ul className="space-y-3">
-                  <li className="text-xs text-muted-foreground flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary" /> Scalable API Architecture
-                  </li>
-                  <li className="text-xs text-muted-foreground flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary" /> 99.9% Uptime Deployment
-                  </li>
-                  <li className="text-xs text-muted-foreground flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary" /> CI/CD Automation
-                  </li>
+                <ul className="space-y-5">
+                  {[
+                    "Scalable API Topology",
+                    "Optimized Runtime Env",
+                    "Automated CD Pipelines",
+                    "High-Availability Logic"
+                  ].map((benchmark, i) => (
+                    <li key={i} className="text-sm text-muted-foreground flex items-center gap-4">
+                      <div className="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_rgba(136,92,246,0.6)]" /> {benchmark}
+                    </li>
+                  ))}
                 </ul>
               </section>
             </div>
