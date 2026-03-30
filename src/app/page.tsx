@@ -8,288 +8,217 @@ import {
   Linkedin, 
   Twitter, 
   Mail, 
-  Phone, 
-  MapPin, 
-  Download, 
   ChevronRight, 
   ExternalLink,
-  Code,
-  Layers,
+  Code2,
   Cpu,
   Database,
   Globe,
   Award,
-  MessageSquare,
   Send,
-  Loader2,
-  CheckCircle2
+  ArrowRight,
+  Terminal,
+  Zap,
+  ShieldCheck,
+  Binary
 } from "lucide-react";
 
 import { ThreeHero } from "@/components/ThreeHero";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { ProjectModal } from "@/components/ProjectModal";
 import { 
   developerData, 
   skills, 
   experiences, 
-  education, 
   projects, 
-  certifications, 
-  testimonials 
+  certifications 
 } from "@/lib/portfolio-data";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-
-const sectionVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    transition: { duration: 0.8, ease: "easeOut" } 
-  },
-};
+import { Card, CardContent } from "@/components/ui/card";
 
 export default function Home() {
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
-  const [activeTab, setActiveTab] = useState("frontend");
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen relative font-body overflow-x-hidden">
-      {/* Navigation */}
-      <nav 
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "glass-morphism py-3 shadow-lg" : "bg-transparent py-6"
-        }`}
-      >
-        <div className="container mx-auto px-6 flex justify-between items-center">
+    <div className="min-h-screen relative selection:bg-primary/30 selection:text-white">
+      <ThreeHero />
+      
+      {/* Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 p-6">
+        <nav className="max-w-7xl mx-auto flex justify-between items-center glass-card rounded-full px-8 py-3">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="text-2xl font-headline font-bold gradient-text"
+            className="text-xl font-headline font-bold tracking-tighter"
           >
-            {developerData.name}.
+            {developerData.name}<span className="text-primary">.dev</span>
           </motion.div>
           <div className="hidden md:flex gap-8 items-center">
-            {["About", "Skills", "Experience", "Projects", "Contact"].map((item) => (
+            {["Work", "Stack", "Exp", "Contact"].map((item) => (
               <a 
                 key={item} 
                 href={`#${item.toLowerCase()}`} 
-                className="text-sm font-medium hover:text-primary transition-colors uppercase tracking-widest"
+                className="text-xs font-medium hover:text-primary transition-colors uppercase tracking-[0.2em]"
               >
                 {item}
               </a>
             ))}
-            <ThemeToggle />
+            <div className="h-4 w-[1px] bg-white/10 mx-2" />
+            <div className="flex gap-4">
+              <a href={developerData.socials.github} target="_blank" className="hover:text-primary transition-colors"><Github className="w-4 h-4" /></a>
+              <a href={developerData.socials.linkedin} target="_blank" className="hover:text-primary transition-colors"><Linkedin className="w-4 h-4" /></a>
+            </div>
           </div>
-          <div className="md:hidden flex items-center gap-4">
-             <ThemeToggle />
-          </div>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
-      {/* Hero Section */}
-      <section id="hero" className="relative h-screen flex items-center overflow-hidden">
-        <ThreeHero />
-        <div className="container mx-auto px-6 relative z-10">
+      <main className="max-w-7xl mx-auto px-6 pt-32 pb-24 space-y-32">
+        {/* Hero Section */}
+        <section id="hero" className="min-h-[70vh] flex flex-col justify-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="max-w-3xl"
+            className="max-w-4xl"
           >
-            <Badge variant="outline" className="mb-4 border-primary text-primary px-4 py-1 text-sm uppercase tracking-widest">
-              Available for new projects
+            <Badge variant="outline" className="mb-6 border-primary/30 bg-primary/5 text-primary-foreground px-4 py-1.5 text-[10px] uppercase tracking-[0.3em]">
+              <Zap className="w-3 h-3 mr-2 text-primary" /> Senior Full Stack Architect
             </Badge>
-            <h1 className="text-6xl md:text-8xl font-headline font-bold mb-6 leading-tight">
-              Crafting <span className="gradient-text">Echelon</span> <br /> 
-              Digital Solutions
+            <h1 className="text-6xl md:text-8xl font-headline font-bold mb-8 leading-[0.95] tracking-tighter">
+              Architecting <span className="gradient-text">Scalable</span> <br /> 
+              Digital Ecosystems.
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl leading-relaxed">
-              Hi, I'm <span className="text-foreground font-semibold">{developerData.name}</span>. {developerData.tagline}. {developerData.bio}
+            <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl leading-relaxed font-light">
+              I specialize in bridging the gap between <span className="text-white font-medium">complex engineering</span> and <span className="text-white font-medium">intuitive design</span>. {developerData.bio}
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="rounded-full px-8 gap-2 group h-12">
-                View My Projects <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <Button size="lg" className="rounded-full px-8 gap-3 h-14 bg-white text-black hover:bg-white/90 group">
+                Explore Projects <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button variant="outline" size="lg" className="rounded-full px-8 gap-2 h-12">
-                Download Resume <Download className="w-4 h-4" />
+              <Button variant="outline" size="lg" className="rounded-full px-8 gap-3 h-14 border-white/10 hover:bg-white/5">
+                Download CV
               </Button>
             </div>
           </motion.div>
-        </div>
-        
-        {/* Scroll Indicator */}
-        <motion.div 
-          animate={{ y: [0, 10, 0] }} 
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2"
-        >
-          <div className="w-6 h-10 border-2 border-muted-foreground rounded-full flex justify-center p-2">
-            <div className="w-1 h-2 bg-primary rounded-full" />
-          </div>
-        </motion.div>
-      </section>
+        </section>
 
-      {/* About & Skills */}
-      <section id="skills" className="py-24 bg-background">
-        <div className="container mx-auto px-6">
+        {/* Bento Stats / Info */}
+        <section className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={sectionVariants}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center"
+            whileHover={{ y: -5 }}
+            className="md:col-span-2 glass-card p-8 rounded-[2rem] flex flex-col justify-between min-h-[250px]"
           >
-            <div>
-              <h2 className="text-4xl md:text-5xl font-headline font-bold mb-8">
-                Technical <span className="text-primary">Mastery</span>
-              </h2>
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                As a senior developer, I bridge the gap between complex engineering requirements and high-end user experiences. My toolkit is diverse, covering every layer of the modern web stack.
-              </p>
-              
-              <div className="space-y-4">
-                <div className="flex gap-2 flex-wrap">
-                  {Object.keys(skills).map((key) => (
-                    <Button 
-                      key={key}
-                      variant={activeTab === key ? "default" : "outline"}
-                      onClick={() => setActiveTab(key)}
-                      className="capitalize rounded-full"
-                    >
-                      {key}
-                    </Button>
-                  ))}
-                </div>
-                
-                <div className="grid grid-cols-1 gap-4 pt-6">
-                  {(skills[activeTab as keyof typeof skills] || []).map((skill, idx) => (
-                    <motion.div 
-                      key={skill.name}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.1 }}
-                    >
-                      <div className="flex justify-between mb-2">
-                        <span className="font-medium">{skill.name}</span>
-                        <span className="text-muted-foreground">{skill.level}%</span>
-                      </div>
-                      <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                        <motion.div 
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${skill.level}%` }}
-                          transition={{ duration: 1, delay: 0.2 }}
-                          className="h-full bg-primary"
-                        />
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
+            <div className="flex justify-between items-start">
+              <Terminal className="w-10 h-10 text-primary" />
+              <Badge variant="secondary" className="bg-primary/10 text-primary border-none">Expert</Badge>
             </div>
-            
-            <div className="relative">
-              <div className="aspect-square glass-morphism rounded-3xl overflow-hidden shadow-2xl relative">
-                <Image 
-                  src="https://picsum.photos/seed/dev-abs/800/800" 
-                  alt="Abstract tech" 
-                  fill 
-                  className="object-cover opacity-50 mix-blend-overlay"
-                />
-                <div className="absolute inset-0 flex items-center justify-center p-12">
-                   <div className="grid grid-cols-2 gap-8 w-full">
-                      <div className="p-6 glass-morphism rounded-2xl flex flex-col items-center text-center">
-                        <Code className="w-10 h-10 text-primary mb-4" />
-                        <h4 className="font-headline font-bold">Frontend</h4>
-                        <p className="text-xs text-muted-foreground">Modern UI/UX with Framer Motion</p>
-                      </div>
-                      <div className="p-6 glass-morphism rounded-2xl flex flex-col items-center text-center">
-                        <Database className="w-10 h-10 text-accent mb-4" />
-                        <h4 className="font-headline font-bold">Backend</h4>
-                        <p className="text-xs text-muted-foreground">Scalable Architecture & APIs</p>
-                      </div>
-                      <div className="p-6 glass-morphism rounded-2xl flex flex-col items-center text-center">
-                        <Layers className="w-10 h-10 text-primary mb-4" />
-                        <h4 className="font-headline font-bold">Full Stack</h4>
-                        <p className="text-xs text-muted-foreground">End-to-End Product Design</p>
-                      </div>
-                      <div className="p-6 glass-morphism rounded-2xl flex flex-col items-center text-center">
-                        <Globe className="w-10 h-10 text-accent mb-4" />
-                        <h4 className="font-headline font-bold">DevOps</h4>
-                        <p className="text-xs text-muted-foreground">Cloud Deployments & Scale</p>
-                      </div>
-                   </div>
-                </div>
-              </div>
-              {/* Floating accents */}
-              <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary/20 blur-3xl rounded-full" />
-              <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-accent/20 blur-3xl rounded-full" />
+            <div>
+              <h3 className="text-2xl font-bold mb-2">Systems Architect</h3>
+              <p className="text-muted-foreground text-sm">Building distributed systems that handle millions of requests with sub-100ms latency.</p>
             </div>
           </motion.div>
-        </div>
-      </section>
 
-      {/* Experience Section */}
-      <section id="experience" className="py-24 bg-secondary/10">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-headline font-bold mb-4">Work <span className="text-primary">Journey</span></h2>
-            <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
+          <motion.div 
+            whileHover={{ y: -5 }}
+            className="glass-card p-8 rounded-[2rem] flex flex-col justify-center items-center text-center gap-4"
+          >
+            <div className="text-5xl font-bold gradient-text">8+</div>
+            <div className="text-xs uppercase tracking-widest text-muted-foreground">Years Experience</div>
+          </motion.div>
+
+          <motion.div 
+            whileHover={{ y: -5 }}
+            className="glass-card p-8 rounded-[2rem] flex flex-col justify-center items-center text-center gap-4"
+          >
+            <div className="text-5xl font-bold gradient-text">40+</div>
+            <div className="text-xs uppercase tracking-widest text-muted-foreground">Prod Shipments</div>
+          </motion.div>
+        </section>
+
+        {/* Technical Stack (Bento) */}
+        <section id="stack">
+          <h2 className="text-3xl font-headline font-bold mb-12 flex items-center gap-4">
+            <Binary className="text-primary w-8 h-8" /> Technical Arsenal
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Card className="glass-card border-none rounded-[2.5rem] p-4">
+              <CardContent className="pt-6">
+                <div className="bg-primary/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6">
+                  <Code2 className="text-primary" />
+                </div>
+                <h4 className="text-xl font-bold mb-4">Frontend Engineering</h4>
+                <div className="flex flex-wrap gap-2">
+                  {skills.frontend.map(s => (
+                    <Badge key={s.name} variant="outline" className="border-white/5 bg-white/5 px-3 py-1">{s.name}</Badge>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="glass-card border-none rounded-[2.5rem] p-4">
+              <CardContent className="pt-6">
+                <div className="bg-accent/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6">
+                  <Database className="text-accent" />
+                </div>
+                <h4 className="text-xl font-bold mb-4">Backend & Infra</h4>
+                <div className="flex flex-wrap gap-2">
+                  {skills.backend.map(s => (
+                    <Badge key={s.name} variant="outline" className="border-white/5 bg-white/5 px-3 py-1">{s.name}</Badge>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="glass-card border-none rounded-[2.5rem] p-4">
+              <CardContent className="pt-6">
+                <div className="bg-primary/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6">
+                  <ShieldCheck className="text-primary" />
+                </div>
+                <h4 className="text-xl font-bold mb-4">Performance & Security</h4>
+                <div className="flex flex-wrap gap-2">
+                  {skills.devops.slice(0, 4).map(s => (
+                    <Badge key={s.name} variant="outline" className="border-white/5 bg-white/5 px-3 py-1">{s.name}</Badge>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
           </div>
-          
-          <div className="max-w-4xl mx-auto space-y-12">
+        </section>
+
+        {/* Experience Timeline */}
+        <section id="exp">
+          <h2 className="text-3xl font-headline font-bold mb-12 text-center">Professional <span className="text-primary">Trajectory</span></h2>
+          <div className="space-y-4 max-w-4xl mx-auto">
             {experiences.map((exp, idx) => (
               <motion.div 
                 key={exp.company}
-                initial={{ opacity: 0, x: idx % 2 === 0 ? -30 : 30 }}
+                initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="flex flex-col md:flex-row gap-8 items-start relative"
+                className="glass-card p-8 rounded-[2rem] flex flex-col md:flex-row gap-8 items-center"
               >
-                <div className="flex-shrink-0 w-24 h-24 glass-morphism rounded-2xl flex items-center justify-center p-4 border border-primary/20">
-                  <Image src={exp.logo} alt={exp.company} width={64} height={64} className="rounded-lg object-cover" />
+                <div className="w-16 h-16 relative flex-shrink-0 grayscale hover:grayscale-0 transition-all">
+                  <Image src={exp.logo} alt={exp.company} fill className="object-contain" />
                 </div>
-                <div className="flex-grow p-8 glass-morphism rounded-3xl border border-white/5 shadow-xl relative overflow-hidden group">
-                  <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                    <Layers className="w-24 h-24" />
-                  </div>
-                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                <div className="flex-grow">
+                  <div className="flex flex-col md:flex-row justify-between mb-4">
                     <div>
-                      <h3 className="text-2xl font-headline font-bold">{exp.role}</h3>
-                      <p className="text-primary font-medium">{exp.company}</p>
+                      <h3 className="text-xl font-bold">{exp.role}</h3>
+                      <p className="text-primary text-sm">{exp.company}</p>
                     </div>
-                    <Badge variant="secondary" className="mt-2 md:mt-0 px-4 py-1">
-                      {exp.period}
-                    </Badge>
+                    <span className="text-xs text-muted-foreground uppercase tracking-widest">{exp.period}</span>
                   </div>
-                  <ul className="space-y-3">
-                    {exp.contributions.map((point, i) => (
-                      <li key={i} className="flex gap-3 text-muted-foreground text-sm">
-                        <ChevronRight className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>{point}</span>
+                  <ul className="space-y-2">
+                    {exp.contributions.slice(0, 2).map((c, i) => (
+                      <li key={i} className="text-sm text-muted-foreground flex gap-2">
+                        <ChevronRight className="w-4 h-4 text-primary flex-shrink-0" /> {c}
                       </li>
                     ))}
                   </ul>
@@ -297,230 +226,78 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Education & Certs */}
-      <section id="education" className="py-24 bg-background">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        {/* Selected Projects */}
+        <section id="work">
+          <div className="flex justify-between items-end mb-12">
             <div>
-              <h3 className="text-3xl font-headline font-bold mb-10 flex items-center gap-3">
-                <Award className="text-primary" /> Academic Foundation
-              </h3>
-              <div className="space-y-6">
-                {education.map((edu) => (
-                  <div key={edu.institution} className="p-6 rounded-2xl glass-morphism border border-white/5 flex gap-6 hover:translate-y-[-4px] transition-transform">
-                    <div className="w-16 h-16 rounded-xl bg-secondary flex-shrink-0 flex items-center justify-center p-2 overflow-hidden">
-                       <Image src={edu.logo} alt={edu.institution} width={48} height={48} className="rounded object-cover" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-lg">{edu.degree}</h4>
-                      <p className="text-primary text-sm mb-2">{edu.institution} • {edu.years}</p>
-                      <p className="text-muted-foreground text-sm">{edu.achievements}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            
-            <div>
-              <h3 className="text-3xl font-headline font-bold mb-10 flex items-center gap-3">
-                <CheckCircle2 className="text-accent" /> Professional Certifications
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {certifications.map((cert) => (
-                  <div key={cert.title} className="group relative aspect-[4/3] rounded-2xl overflow-hidden glass-morphism border border-white/5">
-                    <Image src={cert.image} alt={cert.title} fill className="object-cover group-hover:scale-110 transition-transform duration-500 opacity-60" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end">
-                      <h4 className="text-white font-bold leading-tight mb-1">{cert.title}</h4>
-                      <p className="text-accent text-xs uppercase tracking-wider">{cert.issuer} • {cert.year}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <h2 className="text-4xl font-headline font-bold mb-2">Selected Works</h2>
+              <p className="text-muted-foreground">High-impact engineering projects with pixel-perfect delivery.</p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="projects" className="py-24 bg-secondary/5">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-headline font-bold mb-4">Featured <span className="text-primary">Projects</span></h2>
-              <p className="text-muted-foreground max-w-xl">A selection of my recent high-impact works, ranging from complex dashboards to high-performance e-commerce engines.</p>
-            </div>
-            <Button variant="link" className="text-primary gap-2 p-0 h-auto">
-              View All Projects <Github className="w-4 h-4" />
-            </Button>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {projects.map((project, idx) => (
               <motion.div 
                 key={project.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.1 }}
-                viewport={{ once: true }}
+                whileHover={{ scale: 1.02 }}
                 onClick={() => setSelectedProject(project)}
-                className="group cursor-pointer perspective-1000"
+                className="group cursor-pointer rounded-[3rem] overflow-hidden glass-card h-[500px] relative"
               >
-                <div className="relative aspect-[4/3] rounded-3xl overflow-hidden glass-morphism border border-white/5 shadow-xl transition-all duration-500 group-hover:translate-y-[-8px] group-hover:shadow-primary/20">
-                  <Image 
-                    src={project.image} 
-                    alt={project.title} 
-                    fill 
-                    className="object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
-                    <h3 className="text-2xl font-headline font-bold mb-2">{project.title}</h3>
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.technologies.slice(0, 3).map(tech => (
-                        <Badge key={tech} variant="secondary" className="bg-white/10 backdrop-blur-md text-[10px] uppercase">{tech}</Badge>
-                      ))}
-                    </div>
-                    <Button size="sm" className="w-full gap-2 rounded-full">
-                      View Details <ExternalLink className="w-4 h-4" />
+                <Image 
+                  src={project.image} 
+                  alt={project.title} 
+                  fill 
+                  className="object-cover opacity-60 group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent p-12 flex flex-col justify-end">
+                  <Badge className="w-fit mb-4 bg-primary/20 text-primary border-none">Case Study</Badge>
+                  <h3 className="text-4xl font-headline font-bold mb-4">{project.title}</h3>
+                  <p className="text-muted-foreground mb-8 line-clamp-2">{project.description}</p>
+                  <div className="flex gap-4">
+                    <Button variant="outline" className="rounded-full border-white/10 group-hover:bg-primary group-hover:border-primary transition-colors">
+                      View Deep Dive
                     </Button>
                   </div>
                 </div>
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Testimonials */}
-      <section id="testimonials" className="py-24 bg-background overflow-hidden">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-headline font-bold mb-4">What <span className="text-primary">Colleagues Say</span></h2>
-            <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
-          </div>
-          
-          <Carousel className="w-full max-w-4xl mx-auto">
-            <CarouselContent>
-              {testimonials.map((testimonial, idx) => (
-                <CarouselItem key={idx}>
-                  <div className="p-10 glass-morphism rounded-[3rem] border border-white/5 flex flex-col items-center text-center shadow-xl">
-                    <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-primary/20 mb-8 p-1">
-                      <Image src={testimonial.avatar} alt={testimonial.name} width={96} height={96} className="rounded-full" />
-                    </div>
-                    <p className="text-2xl font-light italic leading-relaxed text-muted-foreground mb-8">
-                      "{testimonial.text}"
-                    </p>
-                    <div>
-                      <h4 className="text-xl font-headline font-bold">{testimonial.name}</h4>
-                      <p className="text-primary text-sm font-medium">{testimonial.role}</p>
-                    </div>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="hidden md:flex -left-16" />
-            <CarouselNext className="hidden md:flex -right-16" />
-          </Carousel>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-24 bg-secondary/10 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
-            <div>
-              <h2 className="text-5xl md:text-6xl font-headline font-bold mb-8">Get In <span className="text-primary">Touch</span></h2>
-              <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
-                Have a vision you want to bring to life? Let's collaborate and build something extraordinary together.
-              </p>
-              
-              <div className="space-y-8">
-                <div className="flex items-center gap-6 group">
-                  <div className="w-14 h-14 glass-morphism rounded-2xl flex items-center justify-center border border-primary/20 group-hover:bg-primary transition-colors">
-                    <Mail className="w-6 h-6 text-primary group-hover:text-white" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-headline text-muted-foreground uppercase tracking-widest">Email</h4>
-                    <p className="text-lg font-bold">{developerData.email}</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-6 group">
-                  <div className="w-14 h-14 glass-morphism rounded-2xl flex items-center justify-center border border-primary/20 group-hover:bg-primary transition-colors">
-                    <Phone className="w-6 h-6 text-primary group-hover:text-white" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-headline text-muted-foreground uppercase tracking-widest">Phone</h4>
-                    <p className="text-lg font-bold">{developerData.phone}</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-6 group">
-                  <div className="w-14 h-14 glass-morphism rounded-2xl flex items-center justify-center border border-primary/20 group-hover:bg-primary transition-colors">
-                    <MapPin className="w-6 h-6 text-primary group-hover:text-white" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-headline text-muted-foreground uppercase tracking-widest">Location</h4>
-                    <p className="text-lg font-bold">{developerData.location}</p>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="flex gap-4 mt-16">
-                <Button variant="outline" size="icon" className="w-12 h-12 rounded-full glass-morphism group" asChild>
-                  <a href={developerData.socials.github} target="_blank"><Github className="w-5 h-5 group-hover:text-primary" /></a>
-                </Button>
-                <Button variant="outline" size="icon" className="w-12 h-12 rounded-full glass-morphism group" asChild>
-                  <a href={developerData.socials.linkedin} target="_blank"><Linkedin className="w-5 h-5 group-hover:text-primary" /></a>
-                </Button>
-                <Button variant="outline" size="icon" className="w-12 h-12 rounded-full glass-morphism group" asChild>
-                  <a href={developerData.socials.twitter} target="_blank"><Twitter className="w-5 h-5 group-hover:text-primary" /></a>
-                </Button>
+        {/* Contact CTA */}
+        <section id="contact">
+          <div className="glass-card p-12 md:p-24 rounded-[4rem] text-center relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-full bg-primary/5 -z-10" />
+            <h2 className="text-5xl md:text-7xl font-headline font-bold mb-8">Let's build the <br /> <span className="gradient-text">Future</span> together.</h2>
+            <p className="text-muted-foreground text-lg mb-12 max-w-xl mx-auto">
+              Open for strategic architecture consulting, technical leadership, and innovative product development.
+            </p>
+            <div className="flex flex-wrap justify-center gap-6">
+              <Button size="lg" className="rounded-full px-12 h-16 bg-white text-black hover:bg-white/90 text-lg font-bold">
+                Get in Touch
+              </Button>
+              <div className="flex items-center gap-6 text-muted-foreground">
+                <a href="#" className="hover:text-white transition-colors"><Twitter className="w-6 h-6" /></a>
+                <a href="#" className="hover:text-white transition-colors"><Github className="w-6 h-6" /></a>
+                <a href="#" className="hover:text-white transition-colors"><Linkedin className="w-6 h-6" /></a>
               </div>
             </div>
-            
-            <div className="glass-morphism p-10 rounded-[3rem] border border-white/5 shadow-2xl">
-              <form className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-xs font-headline uppercase tracking-widest text-muted-foreground">Name</label>
-                    <Input placeholder="John Doe" className="bg-transparent border-white/10 h-12 focus-visible:ring-primary" />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-xs font-headline uppercase tracking-widest text-muted-foreground">Email</label>
-                    <Input placeholder="john@example.com" type="email" className="bg-transparent border-white/10 h-12 focus-visible:ring-primary" />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <label className="text-xs font-headline uppercase tracking-widest text-muted-foreground">Subject</label>
-                  <Input placeholder="Project Inquiry" className="bg-transparent border-white/10 h-12 focus-visible:ring-primary" />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-xs font-headline uppercase tracking-widest text-muted-foreground">Message</label>
-                  <Textarea placeholder="Tell me about your project..." className="bg-transparent border-white/10 min-h-[150px] focus-visible:ring-primary" />
-                </div>
-                <Button className="w-full h-14 rounded-2xl text-lg font-bold gap-3 shadow-xl shadow-primary/20">
-                  Send Message <Send className="w-5 h-5" />
-                </Button>
-              </form>
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* Footer */}
-      <footer className="py-12 border-t border-white/5 bg-background">
-        <div className="container mx-auto px-6 text-center">
-          <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} <span className="text-foreground font-bold">{developerData.name}</span>. Built with Next.js, Three.js & Passion.
-          </p>
+      <footer className="py-12 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-xs text-muted-foreground uppercase tracking-widest">© {new Date().getFullYear()} {developerData.name} — All Rights Reserved</p>
+          <div className="flex gap-8 text-[10px] uppercase tracking-[0.2em] font-bold text-muted-foreground">
+            <a href="#" className="hover:text-primary transition-colors">Stack Overflow</a>
+            <a href="#" className="hover:text-primary transition-colors">GitHub</a>
+            <a href="#" className="hover:text-primary transition-colors">Medium</a>
+          </div>
         </div>
       </footer>
 
-      {/* Project Modal */}
       <ProjectModal 
         project={selectedProject} 
         isOpen={!!selectedProject} 
