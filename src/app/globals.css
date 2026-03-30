@@ -62,11 +62,17 @@
 }
 
 .glass-card {
-  @apply bg-background/40 backdrop-blur-xl border border-border/50 hover:border-primary/50 transition-all duration-500 shadow-xl;
+  @apply bg-background/40 backdrop-blur-xl border border-border/50 hover:border-primary/50 transition-all duration-500 shadow-2xl;
 }
 
 .dark .glass-card {
-  @apply bg-black/40 border-white/10;
+  @apply bg-black/60 border-white/10 transition-all duration-500;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 20px 1px rgba(136, 92, 246, 0.05);
+}
+
+.dark .glass-card:hover {
+  @apply border-primary/40;
+  box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.9), 0 0 25px 2px rgba(136, 92, 246, 0.1);
 }
 
 .gradient-text {
