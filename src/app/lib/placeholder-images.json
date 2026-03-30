@@ -1,0 +1,35 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-portrait",
+      "description": "Professional portrait of a senior developer",
+      "imageUrl": "https://picsum.photos/seed/dev-portrait/800/1000",
+      "imageHint": "professional developer portrait"
+    },
+    {
+      "id": "project-1",
+      "description": "SaaS Dashboard project thumbnail",
+      "imageUrl": "https://picsum.photos/seed/saas-dashboard/1200/800",
+      "imageHint": "saas dashboard"
+    },
+    {
+      "id": "project-2",
+      "description": "E-commerce platform project thumbnail",
+      "imageUrl": "https://picsum.photos/seed/ecommerce/1200/800",
+      "imageHint": "ecommerce platform"
+    },
+    {
+      "id": "project-3",
+      "description": "Fintech Mobile App project thumbnail",
+      "imageUrl": "https://picsum.photos/seed/fintech/1200/800",
+      "imageHint": "mobile app"
+    },
+    {
+      "id": "cert-1",
+      "description": "AWS Solutions Architect certificate thumbnail",
+      "imageUrl": "https://picsum.photos/seed/aws-cert/400/300",
+      "imageHint": "cloud certificate"
+    }
+  ]
+}
