@@ -21,12 +21,15 @@ export function ThreeHero() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     containerRef.current.appendChild(renderer.domElement);
 
-    // Particle system
-    const particlesCount = 3000;
+    // Dynamic Starfield
+    const particlesCount = 5000;
     const posArray = new Float32Array(particlesCount * 3);
+    const colorArray = new Float32Array(particlesCount * 3);
 
     for (let i = 0; i < particlesCount * 3; i++) {
-      posArray[i] = (Math.random() - 0.5) * 15;
+      posArray[i] = (Math.random() - 0.5) * 20;
+      // Vary colors between primary and accent hues
+      colorArray[i] = Math.random() > 0.5 ? 0.53 : 0.44; // Hues of #885cf6 and #7c3aed
     }
 
     const particlesGeometry = new THREE.BufferGeometry();
@@ -36,36 +39,51 @@ export function ThreeHero() {
     );
 
     const particlesMaterial = new THREE.PointsMaterial({
-      size: 0.008,
+      size: 0.005,
       color: "#885cf6",
       transparent: true,
-      opacity: 0.4,
+      opacity: 0.6,
       blending: THREE.AdditiveBlending,
+      vertexColors: false,
     });
 
     const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
     scene.add(particlesMesh);
 
-    // Floating Geometry
-    const geometry = new THREE.IcosahedronGeometry(2, 1);
-    const material = new THREE.MeshPhongMaterial({
+    // Orbital Geometric Core
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const innerGeometry = new THREE.IcosahedronGeometry(2, 2);
+    const innerMaterial = new THREE.MeshPhongMaterial({
       color: "#885cf6",
       wireframe: true,
       transparent: true,
       opacity: 0.1,
     });
-    const sphere = new THREE.Mesh(geometry, material);
-    scene.add(sphere);
+    const innerSphere = new THREE.Mesh(innerGeometry, innerMaterial);
+    group.add(innerSphere);
+
+    const outerGeometry = new THREE.TorusGeometry(4, 0.02, 16, 100);
+    const outerMaterial = new THREE.MeshBasicMaterial({ 
+      color: "#ffffff", 
+      transparent: true, 
+      opacity: 0.05 
+    });
+    const ring1 = new THREE.Mesh(outerGeometry, outerMaterial);
+    const ring2 = new THREE.Mesh(outerGeometry, outerMaterial);
+    ring2.rotation.x = Math.PI / 2;
+    group.add(ring1, ring2);
 
     // Light
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(0xffffff, 1);
-    pointLight.position.set(2, 3, 4);
+    const pointLight = new THREE.PointLight(0x885cf6, 2);
+    pointLight.position.set(5, 5, 5);
     scene.add(pointLight);
 
-    camera.position.z = 5;
+    camera.position.z = 6;
 
     // Interaction
     let mouseX = 0;
@@ -81,13 +99,20 @@ export function ThreeHero() {
     const animate = () => {
       requestAnimationFrame(animate);
 
-      particlesMesh.rotation.y += 0.0005;
-      sphere.rotation.y += 0.002;
-      sphere.rotation.x += 0.001;
+      const time = Date.now() * 0.0005;
 
-      // Parallax effect
-      camera.position.x += (mouseX * 0.5 - camera.position.x) * 0.05;
-      camera.position.y += (-mouseY * 0.5 - camera.position.y) * 0.05;
+      particlesMesh.rotation.y += 0.0003;
+      particlesMesh.rotation.x += 0.0001;
+
+      group.rotation.y += 0.001;
+      group.rotation.z += 0.0005;
+
+      // Pulsing effect
+      innerSphere.scale.setScalar(1 + Math.sin(time) * 0.05);
+
+      // Smooth camera follow
+      camera.position.x += (mouseX * 0.8 - camera.position.x) * 0.05;
+      camera.position.y += (-mouseY * 0.8 - camera.position.y) * 0.05;
       camera.lookAt(scene.position);
 
       renderer.render(scene, camera);
