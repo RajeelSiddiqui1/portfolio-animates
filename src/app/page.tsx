@@ -50,12 +50,14 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 export default function Home() {
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
 
   useEffect(() => {
     setMounted(true);
+    setCurrentYear(new Date().getFullYear());
   }, []);
 
   if (!mounted) return null;
@@ -442,7 +444,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
           <div className="text-center md:text-left">
             <p className="text-xl font-bold text-white mb-2">{developerData.name}</p>
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.4em] mb-4">© {new Date().getFullYear()} Senior Architect Portfolio</p>
+            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.4em] mb-4">© {currentYear} Senior Architect Portfolio</p>
             <p className="text-[10px] text-muted-foreground/50 uppercase tracking-[0.2em] max-w-sm">Built with Next.js 15, Framer Motion, Three.js & Genkit AI.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-10 text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground">
