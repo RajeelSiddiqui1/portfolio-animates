@@ -29,7 +29,9 @@ import {
   MapPin,
   Phone,
   Gamepad2,
-  TrophyIcon
+  TrophyIcon,
+  Medal,
+  Verified
 } from "lucide-react";
 
 import { ThreeHero } from "@/components/ThreeHero";
@@ -40,7 +42,8 @@ import {
   skills, 
   experiences, 
   projects, 
-  education
+  education,
+  certifications
 } from "@/lib/portfolio-data";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -80,7 +83,7 @@ export default function Home() {
             Rajeel<span className="text-primary">.dev</span>
           </motion.div>
           <div className="hidden md:flex gap-8 items-center z-10">
-            {["Work", "Stack", "Exp", "Edu", "Contact"].map((item) => (
+            {["Work", "Stack", "Exp", "Edu", "Certs", "Contact"].map((item) => (
               <a 
                 key={item} 
                 href={`#${item.toLowerCase()}`} 
@@ -103,7 +106,7 @@ export default function Home() {
       </header>
 
       <main className="max-w-7xl mx-auto px-6 pt-32 pb-24 space-y-64">
-        {/* Hero Section with Parallax */}
+        {/* Hero Section */}
         <section id="hero" className="min-h-[90vh] flex flex-col md:flex-row items-center justify-between gap-12 relative">
           <motion.div 
             style={{ opacity: heroOpacity, scale: heroScale }}
@@ -162,7 +165,6 @@ export default function Home() {
                 )}
               </div>
               
-              {/* Dynamic Status Badges */}
               <motion.div 
                 animate={{ y: [0, -20, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -186,7 +188,7 @@ export default function Home() {
           </motion.div>
         </section>
 
-        {/* Technical Arsenal - High-Impact Grid */}
+        {/* Technical Arsenal */}
         <section id="stack">
           <motion.div 
             initial={{ opacity: 0, y: 50 }}
@@ -252,7 +254,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Projects Showcase - Horizontal Flow */}
+        {/* Projects Showcase */}
         <section id="work">
           <motion.div 
             initial={{ opacity: 0, x: -50 }}
@@ -434,6 +436,70 @@ export default function Home() {
                 </div>
               </motion.div>
             </div>
+          </div>
+        </section>
+
+        {/* Certifications Section */}
+        <section id="certs">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-32"
+          >
+            <h2 className="text-7xl font-headline font-bold mb-8 tracking-tighter flex items-center justify-center gap-8">
+              <Medal className="text-primary w-16 h-16" /> Global Credentials
+            </h2>
+            <p className="text-2xl text-muted-foreground font-light max-w-3xl mx-auto leading-relaxed">
+              Certified technical mastery in Full-Stack Engineering and Agentic AI.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 max-w-6xl mx-auto">
+            {certifications.map((cert, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.2 }}
+                whileHover={{ y: -20, rotate: idx % 2 === 0 ? -1 : 1 }}
+                className="group relative"
+              >
+                <div className="glass-card rounded-[4.5rem] overflow-hidden border-none p-4 h-full shadow-4xl group-hover:bg-primary/5 transition-all duration-700">
+                  <div className="relative h-[400px] w-full rounded-[4rem] overflow-hidden mb-10 shadow-2xl">
+                    <Image 
+                      src={cert.image} 
+                      alt={cert.title} 
+                      fill 
+                      className="object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
+                    <div className="absolute top-8 right-8 z-10">
+                      <Verified className="text-primary w-12 h-12 shadow-[0_0_20px_rgba(136,92,246,0.6)]" />
+                    </div>
+                  </div>
+                  <div className="px-10 pb-12">
+                    <div className="flex justify-between items-start mb-6">
+                      <div>
+                        <Badge className="bg-primary/20 text-primary mb-4 px-6 py-2 rounded-full font-bold tracking-widest text-[10px] uppercase">
+                          {cert.issuer}
+                        </Badge>
+                        <h3 className="text-4xl font-headline font-black tracking-tighter leading-tight mb-2">
+                          {cert.title}
+                        </h3>
+                      </div>
+                      <span className="text-2xl font-black text-muted-foreground/30">{cert.year}</span>
+                    </div>
+                    <div className="flex gap-4 items-center mt-8">
+                      <div className="h-[1px] flex-1 bg-border/40" />
+                      <Trophy className="text-primary/40 w-6 h-6" />
+                      <div className="h-[1px] flex-1 bg-border/40" />
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </section>
 
